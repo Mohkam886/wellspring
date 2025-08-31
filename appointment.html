@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Appointment Request — WellSpring Family Clinic</title>
+  <meta name="description" content="Request an appointment">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">WellSpring Clinic</a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">&#9776;</button>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="bmi.html">BMI Calculator</a>
+        <a href="appointment.html" class="active">Appointment</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-intro reveal">
+      <h1>Request an Appointment</h1>
+      <p>Please provide your details and preferred date. We will confirm by email or phone.</p>
+    </section>
+
+    <section class="form-card reveal">
+      <form id="appointment-form" aria-label="Appointment request form">
+        <label for="name">Full Name:</label>
+        <input type="text" id="name" name="name" required>
+
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" required>
+
+        <label for="phone">Phone:</label>
+        <input type="tel" id="phone" name="phone" required>
+
+        <label for="date">Preferred Date:</label>
+        <input type="date" id="date" name="date" required>
+
+        <label for="message">Message (optional):</label>
+        <textarea id="message" name="message" rows="4"></textarea>
+
+        <button type="submit" class="btn">Send Request</button>
+      </form>
+
+      <div id="appointment-status" class="result" aria-live="polite" hidden></div>
+
+      <p class="note">This form uses a client-side email service. Replace the EmailJS parameters in <code>js/form.js</code> with your own keys.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2025 WellSpring Family Clinic</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.emailjs.com/dist/email.min.js"></script>
+  <script> (function(){ emailjs.init('YOUR_EMAILJS_USER_ID'); })(); </script>
+  <script src="js/form.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
