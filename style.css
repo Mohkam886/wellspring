@@ -1,0 +1,65 @@
+/* Simple responsive clinic website stylesheet */
+/* Fonts and base */
+:root{
+  --primary:#0b6e4f;
+  --muted:#666;
+  --bg:#f8f8f8;
+  --card:#ffffff;
+  --max-width:1000px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:#222;line-height:1.5}
+.container{max-width:var(--max-width);margin:0 auto;padding:1rem}
+
+/* Header */
+.site-header{background:#fff;border-bottom:1px solid #e6e6e6;position:sticky;top:0;z-index:10}
+.header-inner{display:flex;align-items:center;justify-content:space-between;padding:0.5rem 1rem}
+.brand{font-weight:700;color:var(--primary);text-decoration:none;font-size:1.1rem}
+.nav{display:flex;gap:0.75rem}
+.nav a{color:#333;text-decoration:none;padding:0.4rem 0.6rem;border-radius:4px}
+.nav a.active, .nav a:hover{background:var(--primary);color:#fff}
+
+/* Mobile nav */
+.nav-toggle{display:none;background:transparent;border:0;font-size:1.4rem}
+@media (max-width:800px){
+  .nav{position:absolute;right:1rem;top:60px;flex-direction:column;background:#fff;padding:0.5rem;border:1px solid #eaeaea;display:none}
+  .nav.show{display:flex}
+  .nav-toggle{display:block}
+}
+
+/* Hero */
+.hero{background:linear-gradient(90deg, rgba(11,110,79,0.08), rgba(11,110,79,0.02));padding:2rem 0;border-bottom:1px solid #eaeaea}
+.hero-inner{text-align:center}
+.hero h1{margin:0 0 0.5rem;font-size:1.8rem}
+.btn{display:inline-block;padding:0.6rem 1rem;border-radius:6px;background:var(--primary);color:#fff;text-decoration:none;border:0;cursor:pointer}
+.btn.outline{background:transparent;color:var(--primary);border:2px solid var(--primary)}
+
+/* Cards */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1rem}
+.card{background:var(--card);padding:1rem;border-radius:6px;box-shadow:0 1px 3px rgba(0,0,0,0.05)}
+
+/* Responsive */
+@media (max-width:900px){
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .hero h1{font-size:1.5rem}
+}
+@media (max-width:600px){
+  .cards{grid-template-columns:1fr}
+  .container{padding:0.5rem}
+}
+
+/* Forms and other elements */
+label{display:block;margin-top:0.75rem;font-weight:600}
+input[type="text"],input[type="email"],input[type="number"],input[type="tel"],input[type="date"],textarea{width:100%;padding:0.5rem;border:1px solid #ccc;border-radius:4px}
+.result{margin-top:0.75rem;padding:0.6rem;border-radius:4px;background:#fff;border-left:4px solid var(--primary)}
+
+/* Footer */
+.site-footer{margin-top:2rem;padding:1rem 0;background:#fff;border-top:1px solid #eaeaea;text-align:center;color:var(--muted)}
+
+/* Simple reveal animation for scroll */
+.reveal{opacity:0;transform:translateY(20px);transition:all 600ms ease-out}
+.reveal.active{opacity:1;transform:none}
+
+/* Accessibility tweaks */
+a:focus,input:focus,button:focus{outline:3px solid rgba(11,110,79,0.25);outline-offset:2px}
+.note{font-size:0.9rem;color:var(--muted);margin-top:0.5rem}
